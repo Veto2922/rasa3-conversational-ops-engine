@@ -107,8 +107,8 @@ rasa3-conversational-ops-engine/
 ---
 
 ## Phase 4: FastAPI Backend (`src/routes/`, `src/services/`, `src/schemas/`, `src/main.py`)
-- [ ] Define Pydantic v2 request/response schemas in `src/schemas/` (`order.py`, `return_request.py`, `chat.py`).
-- [ ] Implement `OrderService`, `ReturnService`, and `ChatService` in `src/services/` using dependency injection.
+- [x] Define Pydantic v2 request/response schemas in `src/schemas/` (`order.py`, `return_request.py`, `chat.py`).
+- [x] Implement `OrderService`, `ReturnService`, and `ChatService` in `src/services/` using dependency injection.
 - [ ] Implement split routers in `src/routes/`:
   - [ ] `health.py` (`GET /api/v1/health`)
   - [ ] `orders.py` (`GET /api/v1/orders/shoes`, `POST /api/v1/orders`, `GET /api/v1/orders/{order_code}`)
