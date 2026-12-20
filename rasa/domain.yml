@@ -188,7 +188,7 @@ responses:
     - text: "Please provide a valid name (at least 2 letters) for the order."
 
   utter_confirm_order:
-    - text: "Please confirm your order: {shoe_model}, size {shoe_size}, for {customer_name} - Total: ${matched_shoe_price:.2f}. Shall I place this order?"
+    - text: "Please confirm your order: {shoe_model}, size {shoe_size}, for {customer_name} - Total: ${matched_shoe_price}. Shall I place this order?"
 
   utter_order_created:
     - text: "Your order has been placed! Order code: {last_order_code}."

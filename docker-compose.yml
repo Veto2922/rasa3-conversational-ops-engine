@@ -89,6 +89,18 @@ services:
       - "${RASA_PORT:-5005}:5005"
     volumes:
       - ./rasa/models:/app/models
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import json, urllib.request; data = json.load(urllib.request.urlopen('http://127.0.0.1:5005/status', timeout=5)); assert data.get('model_file')",
+        ]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
     depends_on:
       postgres:
         condition: service_healthy
@@ -115,6 +127,8 @@ services:
       - ./logs:/app/logs
     depends_on:
       backend:
+        condition: service_healthy
+      rasa:
         condition: service_healthy
     networks:
       - shoes_ops_net

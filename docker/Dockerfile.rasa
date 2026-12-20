@@ -2,8 +2,12 @@ FROM rasa/rasa:3.6.21
 
 USER root
 
-# Install PostgreSQL driver required by Rasa SQLTrackerStore.
-RUN pip install --no-cache-dir "psycopg2-binary==2.9.12"
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+ENV UV_NO_CACHE=1
+
+# Install PostgreSQL driver into Rasa's active Python environment for SQLTrackerStore.
+RUN uv pip install --no-cache --python "$(command -v python)" "psycopg2-binary==2.9.12"
 
 WORKDIR /app
 
