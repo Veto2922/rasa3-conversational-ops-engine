@@ -1,0 +1,9 @@
+[project]
+name = "rasa3-conversational-ops-engine"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = "==3.9.21"
+dependencies = [
+    "rasa>=3.6.21",
+]
