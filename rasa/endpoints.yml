@@ -1,0 +1,14 @@
+# Rasa endpoint configuration.
+# Environment variables are expanded by Rasa at runtime (see .env.example).
+
+action_endpoint:
+  url: ${RASA_ACTION_ENDPOINT_URL}
+
+tracker_store:
+  type: SQL
+  dialect: postgresql
+  url: ${POSTGRES_HOST}
+  port: ${POSTGRES_PORT}
+  db: ${POSTGRES_DB}
+  username: ${POSTGRES_USER}
+  password: ${POSTGRES_PASSWORD}
