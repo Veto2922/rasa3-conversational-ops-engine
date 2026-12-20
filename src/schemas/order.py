@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 import re
+from datetime import datetime
 from typing import List, Optional
 
 from pydantic import BaseModel, Field, validator
@@ -25,7 +25,7 @@ def normalize_order_code(value: str) -> str:
         ValueError: If the value does not match ``^ORD-\\d{4,}$``.
     """
     if not isinstance(value, str):
-        raise ValueError("Order code must be a string.")
+        raise ValueError("Order code must be a string.")  # noqa: TRY004 - Pydantic validator contract
     normalized = value.strip().upper()
     if not ORDER_CODE_PATTERN.match(normalized):
         raise ValueError("Order code must match format 'ORD-XXXX'.")

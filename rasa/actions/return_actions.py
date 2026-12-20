@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any, Dict, List, Optional, Text
+from typing import Any, Dict, List, Optional
 
 from rasa_sdk import Action, FormValidationAction, Tracker
 from rasa_sdk.events import ActiveLoop, EventType, SlotSet
@@ -46,9 +46,9 @@ def _extract_order_code(raw_value: Any) -> Optional[str]:
 def _merged_slot_values(
     tracker: Tracker,
     events: List[EventType],
-) -> Dict[Text, Any]:
+) -> Dict[str, Any]:
     """Overlay SlotSet events from the current turn onto tracker slot values."""
-    values: Dict[Text, Any] = dict(tracker.slots)
+    values: Dict[str, Any] = dict(tracker.slots)
     for event in events:
         if event.get("event") == "slot":
             values[event["name"]] = event.get("value")
@@ -68,7 +68,7 @@ class ValidateReturnForm(FormValidationAction):
         super().__init__()
         self._client = backend_client or get_default_backend_client()
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "validate_return_form"
 
@@ -78,7 +78,7 @@ class ValidateReturnForm(FormValidationAction):
         dispatcher: CollectingDispatcher,
         tracker: Tracker,
         domain: DomainDict,
-    ) -> Dict[Text, Any]:
+    ) -> Dict[str, Any]:
         """Validate order code format, existence, and return eligibility."""
         order_code = _extract_order_code(slot_value)
         if order_code is None:
@@ -116,7 +116,7 @@ class ValidateReturnForm(FormValidationAction):
         dispatcher: CollectingDispatcher,
         tracker: Tracker,
         domain: DomainDict,
-    ) -> Dict[Text, Any]:
+    ) -> Dict[str, Any]:
         """Validate return reason length (3 to 300 trimmed characters)."""
         cleaned = str(slot_value or "").strip()
         if len(cleaned) < _MIN_REASON_LENGTH or len(cleaned) > _MAX_REASON_LENGTH:
@@ -163,7 +163,7 @@ class ActionCreateReturn(Action):
         super().__init__()
         self._client = backend_client or get_default_backend_client()
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "action_create_return"
 
@@ -209,7 +209,7 @@ class ActionCreateReturn(Action):
 class ActionResetReturnSlots(Action):
     """Clears return workflow slots and resets pending confirmation."""
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "action_reset_return_slots"
 

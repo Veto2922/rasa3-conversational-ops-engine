@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
-from typing import Any, Dict, List
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 from unittest.mock import AsyncMock, MagicMock
 
 from rasa_sdk import Tracker
@@ -16,7 +16,7 @@ _RASA_DIR = str(Path(__file__).resolve().parent.parent / "rasa")
 if _RASA_DIR not in sys.path:
     sys.path.insert(0, _RASA_DIR)
 
-from actions.actions import (  # noqa: E402
+from actions.actions import (
     ActionCreateOrder,
     ActionCreateReturn,
     ActionResetOrderSlots,
@@ -24,7 +24,7 @@ from actions.actions import (  # noqa: E402
     ValidateOrderForm,
     ValidateReturnForm,
 )
-from actions.backend_client import (  # noqa: E402
+from actions.backend_client import (
     BackendAPIError,
     BackendUnavailableError,
 )
@@ -40,10 +40,10 @@ def _drive(coro):
 
 
 def _make_tracker(
-    slots: Dict[str, Any] = None,
+    slots: Optional[Dict[str, Any]] = None,
     *,
-    active_loop: str = None,
-    requested_slot: str = None,
+    active_loop: Optional[str] = None,
+    requested_slot: Optional[str] = None,
 ) -> Tracker:
     """Build a minimal Rasa SDK Tracker for unit testing."""
     slot_map = dict(slots or {})

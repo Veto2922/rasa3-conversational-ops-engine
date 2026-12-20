@@ -25,7 +25,7 @@ async def _check_database(db: AsyncSession) -> bool:
     try:
         await db.execute(text("SELECT 1"))
         return True
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - health probe must report any DB failure as 503
         logger.warning("Database health check failed: {}", exc)
         return False
 

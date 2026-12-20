@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import datetime
 import re
+from datetime import datetime
 
 from pydantic import BaseModel, Field, validator
 
@@ -26,7 +26,7 @@ def normalize_return_code(value: str) -> str:
         ValueError: If the value does not match ``^RET-\\d{4,}$``.
     """
     if not isinstance(value, str):
-        raise ValueError("Return code must be a string.")
+        raise ValueError("Return code must be a string.")  # noqa: TRY004 - Pydantic validator contract
     normalized = value.strip().upper()
     if not RETURN_CODE_PATTERN.match(normalized):
         raise ValueError("Return code must match format 'RET-XXXX'.")

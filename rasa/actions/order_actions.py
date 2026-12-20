@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import Any, Dict, List, Optional, Text
+from typing import Any, Dict, List, Optional
 
 from rasa_sdk import Action, FormValidationAction, Tracker
 from rasa_sdk.events import EventType, SlotSet
@@ -59,9 +59,9 @@ def _parse_shoe_size(raw_value: Any) -> Optional[float]:
 def _merged_slot_values(
     tracker: Tracker,
     events: List[EventType],
-) -> Dict[Text, Any]:
+) -> Dict[str, Any]:
     """Overlay SlotSet events from the current turn onto tracker slot values."""
-    values: Dict[Text, Any] = dict(tracker.slots)
+    values: Dict[str, Any] = dict(tracker.slots)
     for event in events:
         if event.get("event") == "slot":
             values[event["name"]] = event.get("value")
@@ -81,7 +81,7 @@ class ValidateOrderForm(FormValidationAction):
         super().__init__()
         self._client = backend_client or get_default_backend_client()
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "validate_order_form"
 
@@ -91,7 +91,7 @@ class ValidateOrderForm(FormValidationAction):
         dispatcher: CollectingDispatcher,
         tracker: Tracker,
         domain: DomainDict,
-    ) -> Dict[Text, Any]:
+    ) -> Dict[str, Any]:
         """Verify the requested shoe model exists in the backend catalog."""
         raw_model = str(slot_value or "").strip()
         if not raw_model:
@@ -136,7 +136,7 @@ class ValidateOrderForm(FormValidationAction):
         dispatcher: CollectingDispatcher,
         tracker: Tracker,
         domain: DomainDict,
-    ) -> Dict[Text, Any]:
+    ) -> Dict[str, Any]:
         """Verify size format and ensure the `(shoe_model, size)` SKU is in stock."""
         parsed_size = _parse_shoe_size(slot_value)
         if parsed_size is None:
@@ -201,7 +201,7 @@ class ValidateOrderForm(FormValidationAction):
         dispatcher: CollectingDispatcher,
         tracker: Tracker,
         domain: DomainDict,
-    ) -> Dict[Text, Any]:
+    ) -> Dict[str, Any]:
         """Validate customer name length and alphabetic characters."""
         cleaned = str(slot_value or "").strip()
         if not _NAME_ALLOWED_PATTERN.match(cleaned) or not any(
@@ -242,7 +242,7 @@ class ActionCreateOrder(Action):
         super().__init__()
         self._client = backend_client or get_default_backend_client()
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "action_create_order"
 
@@ -290,7 +290,7 @@ class ActionCreateOrder(Action):
 class ActionResetOrderSlots(Action):
     """Clears order workflow slots and resets pending confirmation."""
 
-    def name(self) -> Text:
+    def name(self) -> str:
         """Return the Rasa action name."""
         return "action_reset_order_slots"
 

@@ -23,3 +23,19 @@ dev = [
     "pytest-asyncio>=1.2.0",
     "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+extend-exclude = ["src/database/alembic/versions"]
+
+[tool.ruff.lint]
+ignore = [
+    "B008",    # FastAPI Depends/Query in parameter defaults
+    "FA100",   # Python 3.9 typing compatibility
+    "PLE1205", # Loguru uses `{}` formatting instead of stdlib `%s`
+    "UP006",   # Keep typing.Dict/List for Pydantic v1 on Python 3.9
+    "UP007",   # Keep typing.Union for Pydantic v1 on Python 3.9
+    "UP035",   # Keep typing imports for Python 3.9
+    "UP045",   # Keep typing.Optional for Pydantic v1 on Python 3.9
+]
