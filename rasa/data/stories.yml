@@ -1,0 +1,114 @@
+version: "3.1"
+
+stories:
+  - story: Order shoe happy path
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: order_shoe
+      - action: order_form
+      - active_loop: order_form
+      - slot_was_set:
+          - requested_slot: shoe_model
+      - intent: inform
+        entities:
+          - shoe_model: Air Runner Pro
+      - action: order_form
+      - slot_was_set:
+          - requested_slot: shoe_size
+      - intent: inform
+        entities:
+          - shoe_size: "42"
+      - action: order_form
+      - slot_was_set:
+          - requested_slot: customer_name
+      - intent: inform
+        entities:
+          - customer_name: Alice Smith
+      - action: order_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: order
+      - action: utter_confirm_order
+      - intent: affirm
+      - action: action_create_order
+      - slot_was_set:
+          - pending_confirmation: none
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Order shoe with inline entities cancelled at confirmation
+    steps:
+      - intent: order_shoe
+        entities:
+          - shoe_model: Classic Street
+          - shoe_size: "40"
+          - customer_name: John Doe
+      - action: order_form
+      - active_loop: order_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: order
+      - action: utter_confirm_order
+      - intent: deny
+      - action: action_reset_order_slots
+      - slot_was_set:
+          - pending_confirmation: none
+      - action: utter_order_cancelled
+
+  - story: Return order happy path
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: request_return
+        entities:
+          - order_code: ORD-1001
+      - action: return_form
+      - active_loop: return_form
+      - slot_was_set:
+          - requested_slot: return_reason
+      - intent: inform
+        entities:
+          - return_reason: the size is too small
+      - action: return_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: return
+      - action: utter_confirm_return
+      - intent: affirm
+      - action: action_create_return
+      - slot_was_set:
+          - pending_confirmation: none
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Return order cancelled at confirmation
+    steps:
+      - intent: request_return
+      - action: return_form
+      - active_loop: return_form
+      - slot_was_set:
+          - requested_slot: order_code
+      - intent: inform
+        entities:
+          - order_code: ORD-1002
+      - action: return_form
+      - slot_was_set:
+          - requested_slot: return_reason
+      - intent: inform
+        entities:
+          - return_reason: wrong color
+      - action: return_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: return
+      - action: utter_confirm_return
+      - intent: deny
+      - action: action_reset_return_slots
+      - slot_was_set:
+          - pending_confirmation: none
+      - action: utter_return_cancelled

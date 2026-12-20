@@ -1,0 +1,149 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey
+      - hey there
+      - good morning
+      - good afternoon
+      - good evening
+      - hi there
+      - hello assistant
+      - greetings
+
+  - intent: goodbye
+    examples: |
+      - bye
+      - goodbye
+      - see you
+      - see you later
+      - thanks, bye
+      - that's all
+      - talk to you later
+      - have a nice day
+      - exit
+      - quit
+
+  - intent: affirm
+    examples: |
+      - yes
+      - yes please
+      - yep
+      - yeah
+      - sure
+      - confirm
+      - confirm it
+      - correct
+      - that's right
+      - go ahead
+      - yes, go ahead
+      - please proceed
+      - sounds good
+      - ok, do it
+
+  - intent: deny
+    examples: |
+      - no
+      - nope
+      - no thanks
+      - cancel
+      - cancel this
+      - never mind
+      - stop
+      - abort
+      - don't place it
+      - don't submit it
+      - forget it
+      - not now
+      - cancel the order
+      - cancel the return
+
+  - intent: order_shoe
+    examples: |
+      - I want to buy shoes
+      - I want to order shoes
+      - place an order
+      - I'd like to place a shoe order
+      - buy a pair of shoes
+      - order shoes for me
+      - can I order [Air Runner Pro](shoe_model)
+      - I want to order [Classic Street](shoe_model)
+      - buy [Trail Blazer X](shoe_model) in size [42](shoe_size)
+      - order [Air Runner Pro](shoe_model) in size [42](shoe_size) for [Alice Smith](customer_name)
+      - I'd like [Urban Glide](shoe_model) size [41](shoe_size)
+      - order [Classic Street](shoe_model) size [40](shoe_size) for [John Doe](customer_name)
+      - buy [Trail Blazer X](shoe_model) size [43](shoe_size) for [Bob Jones](customer_name)
+      - I need size [42.5](shoe_size) [Air Runner Pro](shoe_model)
+      - purchase [Urban Glide](shoe_model) in size [40](shoe_size)
+      - let me order a new pair of [Air Runner Pro](shoe_model)
+
+  - intent: request_return
+    examples: |
+      - I want to return my order
+      - I need to return shoes
+      - request a return
+      - request a refund
+      - return an order
+      - start a return request
+      - I want to send back my shoes
+      - return [ORD-1001](order_code)
+      - I need to return order [ORD-1002](order_code)
+      - return order [ORD-1001](order_code) because [the size is too small](return_reason)
+      - please return [ORD-1002](order_code), [wrong color](return_reason)
+      - submit a return for [ORD-1001](order_code) reason [damaged item](return_reason)
+      - refund order [ORD-1003](order_code)
+      - can I return [ORD-1001](order_code) because [it doesn't fit](return_reason)
+      - return my order [ORD-1004](order_code)
+
+  - intent: inform
+    examples: |
+      - [Air Runner Pro](shoe_model)
+      - [Classic Street](shoe_model)
+      - [Trail Blazer X](shoe_model)
+      - [Urban Glide](shoe_model)
+      - size [40](shoe_size)
+      - size [41](shoe_size)
+      - size [42](shoe_size)
+      - size [42.5](shoe_size)
+      - size [43](shoe_size)
+      - [40](shoe_size)
+      - [41](shoe_size)
+      - [42](shoe_size)
+      - [43](shoe_size)
+      - [Alice Smith](customer_name)
+      - [Bob Jones](customer_name)
+      - [Cara Lee](customer_name)
+      - [David Park](customer_name)
+      - my name is [Sarah Connor](customer_name)
+      - it's for [Michael Brown](customer_name)
+      - [ORD-1001](order_code)
+      - [ORD-1002](order_code)
+      - [ORD-1003](order_code)
+      - order [ORD-1004](order_code)
+      - [ord-1001](order_code)
+      - [the size is too small](return_reason)
+      - [too big](return_reason)
+      - [wrong color](return_reason)
+      - [damaged box and shoes](return_reason)
+      - [defective sole](return_reason)
+      - [not what I expected](return_reason)
+      - [changed my mind](return_reason)
+      - [received wrong size](return_reason)
+
+  - regex: order_code
+    examples: |
+      - \b[Oo][Rr][Dd]-\d{4,}\b
+
+  - regex: shoe_size
+    examples: |
+      - \b(3[5-9]|4[0-9]|50|[6-9]|1[0-4])(\.5)?\b
+
+  - lookup: shoe_model
+    examples: |
+      - Air Runner Pro
+      - Classic Street
+      - Trail Blazer X
+      - Urban Glide

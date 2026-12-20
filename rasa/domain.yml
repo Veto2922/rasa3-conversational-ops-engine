@@ -1,0 +1,235 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - order_shoe
+  - request_return
+  - inform
+  - nlu_fallback
+
+entities:
+  - shoe_model
+  - shoe_size
+  - customer_name
+  - order_code
+  - return_reason
+
+slots:
+  shoe_model:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: shoe_model
+      - type: from_text
+        conditions:
+          - active_loop: order_form
+            requested_slot: shoe_model
+        not_intent:
+          - deny
+          - goodbye
+          - nlu_fallback
+
+  shoe_size:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: shoe_size
+      - type: from_text
+        conditions:
+          - active_loop: order_form
+            requested_slot: shoe_size
+        not_intent:
+          - deny
+          - goodbye
+          - nlu_fallback
+
+  customer_name:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: customer_name
+      - type: from_text
+        conditions:
+          - active_loop: order_form
+            requested_slot: customer_name
+        not_intent:
+          - deny
+          - goodbye
+          - nlu_fallback
+
+  order_code:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: order_code
+      - type: from_text
+        conditions:
+          - active_loop: return_form
+            requested_slot: order_code
+        not_intent:
+          - deny
+          - goodbye
+          - nlu_fallback
+
+  return_reason:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: return_reason
+      - type: from_text
+        conditions:
+          - active_loop: return_form
+            requested_slot: return_reason
+        not_intent:
+          - deny
+          - goodbye
+          - nlu_fallback
+
+  matched_shoe_id:
+    type: any
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  matched_shoe_price:
+    type: float
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  last_order_code:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  last_return_code:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+  pending_confirmation:
+    type: categorical
+    values:
+      - order
+      - return
+      - none
+    initial_value: none
+    influence_conversation: true
+    mappings:
+      - type: custom
+
+forms:
+  order_form:
+    required_slots:
+      - shoe_model
+      - shoe_size
+      - customer_name
+
+  return_form:
+    required_slots:
+      - order_code
+      - return_reason
+
+actions:
+  - validate_order_form
+  - action_create_order
+  - action_reset_order_slots
+  - validate_return_form
+  - action_create_return
+  - action_reset_return_slots
+
+responses:
+  # Hygiene & fallback
+  utter_greet:
+    - text: "Hello! I can help you place a shoe order or request a return. What would you like to do?"
+
+  utter_goodbye:
+    - text: "Goodbye! Let me know anytime you need help with a shoe order or return."
+
+  utter_how_can_i_help:
+    - text: "How can I help you today? I can help you place a shoe order or request a return."
+
+  utter_default:
+    - text: "Sorry, I didn't understand that. I can help you place a shoe order or request a return."
+
+  utter_backend_unavailable:
+    - text: "Sorry, our order service is temporarily unavailable. Please try again in a moment."
+
+  # Order flow prompts & outcomes
+  utter_ask_shoe_model:
+    - text: "Which shoe model would you like to order?"
+
+  utter_ask_shoe_size:
+    - text: "What shoe size would you like?"
+
+  utter_ask_customer_name:
+    - text: "May I have your full name for the order?"
+
+  utter_invalid_shoe_model:
+    - text: "I couldn't find that shoe model in our catalog. Please choose an available model."
+
+  utter_invalid_shoe_size:
+    - text: "That doesn't look like a valid shoe size. Please enter a numeric size (for example, 42 or 42.5)."
+
+  utter_shoe_out_of_stock:
+    - text: "Sorry, that shoe size is currently out of stock. Please pick another size."
+
+  utter_invalid_customer_name:
+    - text: "Please provide a valid name (at least 2 letters) for the order."
+
+  utter_confirm_order:
+    - text: "Please confirm your order: {shoe_model}, size {shoe_size}, for {customer_name} - Total: ${matched_shoe_price:.2f}. Shall I place this order?"
+
+  utter_order_created:
+    - text: "Your order has been placed! Order code: {last_order_code}."
+
+  utter_order_cancelled:
+    - text: "Okay, I've cancelled this order request. Let me know if you'd like to do anything else."
+
+  utter_order_failed:
+    - text: "Sorry, I couldn't complete your order right now. Please check availability and try again."
+
+  # Return flow prompts & outcomes
+  utter_ask_order_code:
+    - text: "Please provide your order code in the format ORD-XXXX (for example, ORD-1001)."
+
+  utter_ask_return_reason:
+    - text: "What is the reason for returning order {order_code}?"
+
+  utter_invalid_order_code_format:
+    - text: "That doesn't look like a valid order code. Please provide it in the format ORD-XXXX (for example, ORD-1001)."
+
+  utter_order_not_found:
+    - text: "I couldn't find an order with that code. Please double-check and try again."
+
+  utter_order_not_eligible:
+    - text: "Sorry, that order is not eligible for a return."
+
+  utter_invalid_return_reason:
+    - text: "Please provide a brief return reason (at least 3 characters)."
+
+  utter_confirm_return:
+    - text: "Please confirm your return request for {order_code} (reason: {return_reason}). Shall I submit it?"
+
+  utter_return_created:
+    - text: "Your return request has been submitted! Return code: {last_return_code}."
+
+  utter_return_cancelled:
+    - text: "Okay, I've cancelled this return request. Let me know if you'd like to do anything else."
+
+  utter_return_failed:
+    - text: "Sorry, I couldn't submit your return request right now. Please try again shortly."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -120,9 +120,9 @@ rasa3-conversational-ops-engine/
 ---
 
 ## Phase 5: Rasa 3.1 Shoes Bot (`rasa/`)
-- [ ] Configure `rasa/config.yml` for **English (`language: en`)** with DIETClassifier, RegexFeaturizer, FallbackClassifier, RulePolicy, and TEDPolicy.
-- [ ] Build `rasa/domain.yml` with intents, entities, slots, `order_form`, `return_form`, and concise English responses.
-- [ ] Build `rasa/data/nlu.yml`, `rasa/data/rules.yml`, and `rasa/data/stories.yml` focused strictly on placing orders and requesting returns.
+- [x] Configure `rasa/config.yml` for **English (`language: en`)** with DIETClassifier, RegexFeaturizer, FallbackClassifier, RulePolicy, and TEDPolicy.
+- [x] Build `rasa/domain.yml` with intents, entities, slots, `order_form`, `return_form`, and concise English responses.
+- [x] Build `rasa/data/nlu.yml`, `rasa/data/rules.yml`, and `rasa/data/stories.yml` focused strictly on placing orders and requesting returns.
 - [ ] Implement modular custom actions in `rasa/actions/`:
   - [ ] `backend_client.py` (calls FastAPI `/api/v1/orders` and `/api/v1/returns`)
   - [ ] `order_actions.py` (`ValidateOrderForm`, `ActionCreateOrder`)

@@ -1,0 +1,170 @@
+version: "3.1"
+
+rules:
+  # ---------------------------------------------------------------------------
+  # Conversation hygiene
+  # ---------------------------------------------------------------------------
+  - rule: Greet user
+    condition:
+      - active_loop: null
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Say goodbye outside forms
+    condition:
+      - active_loop: null
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Say goodbye during order form
+    condition:
+      - active_loop: order_form
+    steps:
+      - intent: goodbye
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_order_slots
+      - action: utter_goodbye
+
+  - rule: Say goodbye during return form
+    condition:
+      - active_loop: return_form
+    steps:
+      - intent: goodbye
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_return_slots
+      - action: utter_goodbye
+
+  - rule: Handle NLU fallback
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default
+
+  - rule: Handle stray affirm when no confirmation is pending
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: none
+    steps:
+      - intent: affirm
+      - action: utter_how_can_i_help
+
+  - rule: Handle stray deny when no confirmation is pending
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: none
+    steps:
+      - intent: deny
+      - action: utter_how_can_i_help
+
+  # ---------------------------------------------------------------------------
+  # Flow 1: Place a Shoe Order (order_form)
+  # ---------------------------------------------------------------------------
+  - rule: Activate order form
+    condition:
+      - active_loop: null
+    steps:
+      - intent: order_shoe
+      - action: order_form
+      - active_loop: order_form
+
+  - rule: Submit order form for confirmation
+    condition:
+      - active_loop: order_form
+    steps:
+      - action: order_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: utter_confirm_order
+
+  - rule: Cancel order form mid-flow
+    condition:
+      - active_loop: order_form
+    steps:
+      - intent: deny
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_order_slots
+      - action: utter_order_cancelled
+
+  - rule: Confirm and create order
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: order
+    steps:
+      - intent: affirm
+      - action: action_create_order
+
+  - rule: Reject order at confirmation
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: order
+    steps:
+      - intent: deny
+      - action: action_reset_order_slots
+      - action: utter_order_cancelled
+
+  # ---------------------------------------------------------------------------
+  # Flow 2: Request a Return (return_form)
+  # ---------------------------------------------------------------------------
+  - rule: Activate return form
+    condition:
+      - active_loop: null
+    steps:
+      - intent: request_return
+      - action: return_form
+      - active_loop: return_form
+
+  - rule: Submit return form for confirmation
+    condition:
+      - active_loop: return_form
+    steps:
+      - action: return_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: utter_confirm_return
+
+  - rule: Cancel return form mid-flow
+    condition:
+      - active_loop: return_form
+    steps:
+      - intent: deny
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_return_slots
+      - action: utter_return_cancelled
+
+  - rule: Confirm and create return request
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: return
+    steps:
+      - intent: affirm
+      - action: action_create_return
+
+  - rule: Reject return at confirmation
+    condition:
+      - active_loop: null
+      - slot_was_set:
+          - pending_confirmation: return
+    steps:
+      - intent: deny
+      - action: action_reset_return_slots
+      - action: utter_return_cancelled
