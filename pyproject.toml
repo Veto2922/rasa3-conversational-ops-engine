@@ -5,5 +5,13 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = "==3.9.21"
 dependencies = [
+    "alembic>=1.16.5",
+    "fastapi>=0.125.0",
+    "gradio<4",
+    "httpx>=0.28.1",
+    "loguru>=0.8.0",
+    "psycopg2-binary>=2.9.12",
+    "python-dotenv>=1.2.1",
     "rasa>=3.6.21",
+    "uvicorn[standard]>=0.39.0",
 ]
