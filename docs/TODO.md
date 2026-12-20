@@ -149,4 +149,4 @@ rasa3-conversational-ops-engine/
 - [x] Create Dockerfiles under `docker/` (`Dockerfile.backend`, `Dockerfile.rasa`, `Dockerfile.actions`, `Dockerfile.ui`).
 - [x] Create `docker-compose.yml` linking `postgres`, `backend`, `actions`, `rasa`, and `ui` via `.env`.
 - [x] Add `.github/workflows/ci.yml` (`ruff`, `pytest`, `rasa data validate`).
-- [ ] Write a clean, CV-ready `README.md` with architecture diagram, setup steps, sample dialogues, and evaluation results.
+- [x] Write a clean, CV-ready `README.md` with architecture diagram, setup steps, sample dialogues, and evaluation results.
