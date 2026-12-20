@@ -1,0 +1,25 @@
+# Version control & local tooling
+.git
+.gitignore
+.github
+.vscode
+.idea
+
+# Python environments & caches
+.venv
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.ruff_cache
+.mypy_cache
+
+# Secrets & runtime artifacts
+.env
+logs/
+*.log
+*.db
+
+# Rasa cache & evaluation outputs
+rasa/.rasa
+docs/results

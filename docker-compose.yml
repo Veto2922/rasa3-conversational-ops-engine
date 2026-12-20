@@ -1,0 +1,127 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: shoes-ops-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: ${POSTGRES_DB:-shoes_ops}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-shoes_ops}",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - shoes_ops_net
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    container_name: shoes-ops-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me}@postgres:5432/${POSTGRES_DB:-shoes_ops}
+      RASA_URL: http://rasa:5005
+      BACKEND_HOST: 0.0.0.0
+      BACKEND_PORT: 8000
+    command: >
+      sh -c "alembic -c src/database/alembic.ini upgrade head &&
+             python -m src.database.seed &&
+             exec uvicorn src.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - shoes_ops_net
+
+  actions:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.actions
+    container_name: shoes-ops-actions
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      BACKEND_BASE_URL: http://backend:8000
+      ACTIONS_PORT: 5055
+    ports:
+      - "${ACTIONS_PORT:-5055}:5055"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - shoes_ops_net
+
+  rasa:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.rasa
+    container_name: shoes-ops-rasa
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      RASA_ACTION_ENDPOINT_URL: http://actions:5055/webhook
+      RASA_TRACKER_DB_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change_me}@postgres:5432/${POSTGRES_DB:-shoes_ops}
+    ports:
+      - "${RASA_PORT:-5005}:5005"
+    volumes:
+      - ./rasa/models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      actions:
+        condition: service_healthy
+    networks:
+      - shoes_ops_net
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    container_name: shoes-ops-ui
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      UI_HOST: 0.0.0.0
+      UI_PORT: 7860
+      UI_API_URL: http://backend:8000/api/v1/chat
+    ports:
+      - "${UI_PORT:-7860}:7860"
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - shoes_ops_net
+
+volumes:
+  postgres_data:
+
+networks:
+  shoes_ops_net:
+    driver: bridge

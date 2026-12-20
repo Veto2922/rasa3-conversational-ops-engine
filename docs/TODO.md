@@ -146,7 +146,7 @@ rasa3-conversational-ops-engine/
 ---
 
 ## Phase 8: Dockerization, Docker Compose, CI/CD & README
-- [ ] Create Dockerfiles under `docker/` (`Dockerfile.backend`, `Dockerfile.rasa`, `Dockerfile.actions`, `Dockerfile.ui`).
-- [ ] Create `docker-compose.yml` linking `postgres`, `backend`, `actions`, `rasa`, and `ui` via `.env`.
+- [x] Create Dockerfiles under `docker/` (`Dockerfile.backend`, `Dockerfile.rasa`, `Dockerfile.actions`, `Dockerfile.ui`).
+- [x] Create `docker-compose.yml` linking `postgres`, `backend`, `actions`, `rasa`, and `ui` via `.env`.
 - [ ] Add `.github/workflows/ci.yml` (`ruff`, `pytest`, `rasa data validate`).
 - [ ] Write a clean, CV-ready `README.md` with architecture diagram, setup steps, sample dialogues, and evaluation results.

@@ -1,0 +1,31 @@
+FROM python:3.9-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Create a non-root user for runtime execution.
+RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+
+RUN pip install --upgrade pip && pip install \
+    "gradio==3.50.2" \
+    "httpx==0.28.1" \
+    "loguru==0.8.0" \
+    "pydantic==1.10.9" \
+    "python-dotenv==1.2.1"
+
+COPY src/__init__.py /app/src/__init__.py
+COPY src/core/ /app/src/core/
+COPY src/ui/ /app/src/ui/
+RUN mkdir -p /app/logs && chown -R appuser:appgroup /app
+
+USER appuser
+
+EXPOSE 7860
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/', timeout=4)" || exit 1
+
+CMD ["python", "-m", "src.ui.gradio_app"]
