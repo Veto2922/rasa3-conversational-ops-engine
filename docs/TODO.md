@@ -123,18 +123,18 @@ rasa3-conversational-ops-engine/
 - [x] Configure `rasa/config.yml` for **English (`language: en`)** with DIETClassifier, RegexFeaturizer, FallbackClassifier, RulePolicy, and TEDPolicy.
 - [x] Build `rasa/domain.yml` with intents, entities, slots, `order_form`, `return_form`, and concise English responses.
 - [x] Build `rasa/data/nlu.yml`, `rasa/data/rules.yml`, and `rasa/data/stories.yml` focused strictly on placing orders and requesting returns.
-- [ ] Implement modular custom actions in `rasa/actions/`:
-  - [ ] `backend_client.py` (calls FastAPI `/api/v1/orders` and `/api/v1/returns`)
-  - [ ] `order_actions.py` (`ValidateOrderForm`, `ActionCreateOrder`)
-  - [ ] `return_actions.py` (`ValidateReturnForm`, `ActionCreateReturn`)
-  - [ ] `actions.py` importing and exposing all actions cleanly.
-- [ ] Add `pytest` unit tests for the custom actions and form validators (with mocked `backend_client`).
+- [x] Implement modular custom actions in `rasa/actions/`:
+  - [x] `backend_client.py` (calls FastAPI `/api/v1/orders` and `/api/v1/returns`)
+  - [x] `order_actions.py` (`ValidateOrderForm`, `ActionCreateOrder`)
+  - [x] `return_actions.py` (`ValidateReturnForm`, `ActionCreateReturn`)
+  - [x] `actions.py` importing and exposing all actions cleanly.
+- [x] Add `pytest` unit tests for the custom actions and form validators (with mocked `backend_client`).
 
 ---
 
 ## Phase 6: Model Training, Evaluation & Testing
-- [ ] Validate Rasa data (`rasa data validate`).
-- [ ] Add end-to-end test stories in `rasa/tests/test_stories.yml` (order happy path, return happy path, invalid order ID, fallback).
+- [x] Validate Rasa data (`rasa data validate`).
+- [x] Add end-to-end test stories in `rasa/tests/test_stories.yml` (order happy path, return happy path, invalid order ID, fallback).
 - [ ] Train model (`rasa train`) and run `rasa test nlu` + `rasa test core`.
 - [ ] Save a concise evaluation summary in `docs/evaluation_report.md`.
 

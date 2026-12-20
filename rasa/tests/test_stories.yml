@@ -1,0 +1,130 @@
+version: "3.1"
+
+stories:
+  - story: E2E order shoe happy path
+    steps:
+      - user: |
+          hello
+        intent: greet
+      - action: utter_greet
+      - user: |
+          I want to order shoes
+        intent: order_shoe
+      - action: order_form
+      - active_loop: order_form
+      - slot_was_set:
+          - requested_slot: shoe_model
+      - user: |
+          [Air Runner Pro](shoe_model)
+        intent: inform
+      - action: order_form
+      - slot_was_set:
+          - requested_slot: shoe_size
+      - user: |
+          size [42](shoe_size)
+        intent: inform
+      - action: order_form
+      - slot_was_set:
+          - requested_slot: customer_name
+      - user: |
+          [Alice Smith](customer_name)
+        intent: inform
+      - action: order_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: order
+      - action: utter_confirm_order
+      - user: |
+          yes, go ahead
+        intent: affirm
+      - action: action_create_order
+      - slot_was_set:
+          - pending_confirmation: none
+      - user: |
+          goodbye
+        intent: goodbye
+      - action: utter_goodbye
+
+  - story: E2E return happy path
+    steps:
+      - user: |
+          hi
+        intent: greet
+      - action: utter_greet
+      - user: |
+          I need to return order [ORD-1001](order_code)
+        intent: request_return
+      - action: return_form
+      - active_loop: return_form
+      - slot_was_set:
+          - requested_slot: return_reason
+      - user: |
+          [the size is too small](return_reason)
+        intent: inform
+      - action: return_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+          - pending_confirmation: return
+      - action: utter_confirm_return
+      - user: |
+          yes please
+        intent: affirm
+      - action: action_create_return
+      - slot_was_set:
+          - pending_confirmation: none
+      - user: |
+          thanks, bye
+        intent: goodbye
+      - action: utter_goodbye
+
+  - story: E2E invalid order ID then cancel return
+    steps:
+      - user: |
+          I want to return my order
+        intent: request_return
+      - action: return_form
+      - active_loop: return_form
+      - slot_was_set:
+          - requested_slot: order_code
+      - user: |
+          12345
+        intent: inform
+      - action: return_form
+      - slot_was_set:
+          - order_code: null
+          - requested_slot: order_code
+      - user: |
+          cancel
+        intent: deny
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_return_slots
+      - action: utter_return_cancelled
+
+  - story: E2E order cancelled mid-form
+    steps:
+      - user: |
+          buy a pair of shoes
+        intent: order_shoe
+      - action: order_form
+      - active_loop: order_form
+      - user: |
+          never mind
+        intent: deny
+      - action: action_deactivate_loop
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_reset_order_slots
+      - action: utter_order_cancelled
+
+  - story: E2E fallback on out-of-scope query
+    steps:
+      - user: |
+          What is the weather in Cairo?
+        intent: nlu_fallback
+      - action: utter_default
