@@ -135,8 +135,8 @@ rasa3-conversational-ops-engine/
 ## Phase 6: Model Training, Evaluation & Testing
 - [x] Validate Rasa data (`rasa data validate`).
 - [x] Add end-to-end test stories in `rasa/tests/test_stories.yml` (order happy path, return happy path, invalid order ID, fallback).
-- [ ] Train model (`rasa train`) and run `rasa test nlu` + `rasa test core`.
-- [ ] Save a concise evaluation summary in `docs/evaluation_report.md`.
+- [x] Train model (`rasa train`) and run `rasa test nlu` + `rasa test core`.
+- [x] Save a concise evaluation summary in `docs/evaluation_report.md`.
 
 ---
 

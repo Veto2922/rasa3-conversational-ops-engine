@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Air Runner Pro",
+    "entities": [
+      {
+        "start": 0,
+        "end": 14,
+        "value": "Air Runner Pro",
+        "entity": "shoe_model"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "size 42",
+    "entities": [
+      {
+        "start": 5,
+        "end": 7,
+        "value": "42",
+        "entity": "shoe_size"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "Alice Smith",
+    "entities": [
+      {
+        "start": 0,
+        "end": 11,
+        "value": "Alice Smith",
+        "entity": "customer_name"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "I need to return order ORD-1001",
+    "entities": [
+      {
+        "start": 23,
+        "end": 31,
+        "value": "ORD-1001",
+        "entity": "order_code"
+      }
+    ],
+    "predicted_entities": []
+  },
+  {
+    "text": "the size is too small",
+    "entities": [
+      {
+        "start": 0,
+        "end": 21,
+        "value": "the size is too small",
+        "entity": "return_reason"
+      }
+    ],
+    "predicted_entities": []
+  }
+]

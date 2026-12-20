@@ -1,0 +1,78 @@
+version: "3.1"
+stories:
+- story: E2E order shoe happy path (D:\GAN_AI\agent_framwork\rasa\rasa3-conversational-ops-engine\rasa\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: order_shoe
+  - action: order_form
+  - active_loop: order_form
+  - slot_was_set:
+    - requested_slot: shoe_model
+  - intent: inform
+    entities:
+    - shoe_model: Air Runner Pro
+  - slot_was_set:
+    - shoe_model: Air Runner Pro
+  - action: order_form
+  - slot_was_set:
+    - requested_slot: shoe_size
+  - intent: inform
+    entities:
+    - shoe_size: '42'
+  - slot_was_set:
+    - shoe_size: '42'
+  - action: order_form
+  - slot_was_set:
+    - requested_slot: customer_name
+  - intent: inform
+    entities:
+    - customer_name: Alice Smith
+  - slot_was_set:
+    - customer_name: Alice Smith
+  - action: order_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - slot_was_set:
+    - pending_confirmation: order
+  - action: utter_confirm_order
+  - intent: affirm
+  - action: action_create_order
+  - slot_was_set:
+    - pending_confirmation: none
+  - action: action_listen  # predicted: utter_default
+  - intent: goodbye
+  - action: utter_goodbye
+- story: E2E return happy path (D:\GAN_AI\agent_framwork\rasa\rasa3-conversational-ops-engine\rasa\tests\test_stories.yml)
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: request_return
+    entities:
+    - order_code: ORD-1001
+  - slot_was_set:
+    - order_code: ORD-1001
+  - action: return_form
+  - active_loop: return_form
+  - slot_was_set:
+    - requested_slot: return_reason
+  - intent: inform
+    entities:
+    - return_reason: the size is too small
+  - slot_was_set:
+    - return_reason: the size is too small
+  - action: return_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - slot_was_set:
+    - pending_confirmation: return
+  - action: utter_confirm_return
+  - intent: affirm
+  - action: action_create_return
+  - slot_was_set:
+    - pending_confirmation: none
+  - action: action_listen  # predicted: utter_default
+  - intent: goodbye
+  - action: utter_goodbye
