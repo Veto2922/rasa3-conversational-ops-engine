@@ -109,13 +109,13 @@ rasa3-conversational-ops-engine/
 ## Phase 4: FastAPI Backend (`src/routes/`, `src/services/`, `src/schemas/`, `src/main.py`)
 - [x] Define Pydantic v2 request/response schemas in `src/schemas/` (`order.py`, `return_request.py`, `chat.py`).
 - [x] Implement `OrderService`, `ReturnService`, and `ChatService` in `src/services/` using dependency injection.
-- [ ] Implement split routers in `src/routes/`:
-  - [ ] `health.py` (`GET /api/v1/health`)
-  - [ ] `orders.py` (`GET /api/v1/orders/shoes`, `POST /api/v1/orders`, `GET /api/v1/orders/{order_code}`)
-  - [ ] `returns.py` (`POST /api/v1/returns`, `GET /api/v1/returns/{return_code}`)
-  - [ ] `chat.py` (`POST /api/v1/chat`)
-- [ ] Wire all routes and exception handlers in `src/main.py`.
-- [ ] Add `pytest` unit & endpoint tests in `tests/`.
+- [x] Implement split routers in `src/routes/`:
+  - [x] `health.py` (`GET /api/v1/health`)
+  - [x] `orders.py` (`GET /api/v1/orders/shoes`, `POST /api/v1/orders`, `GET /api/v1/orders/{order_code}`)
+  - [x] `returns.py` (`POST /api/v1/returns`, `GET /api/v1/returns/{return_code}`)
+  - [x] `chat.py` (`POST /api/v1/chat`)
+- [x] Wire all routes and exception handlers in `src/main.py`.
+- [x] Add `pytest` unit & endpoint tests in `tests/`.
 
 ---
 
