@@ -99,8 +99,8 @@ rasa3-conversational-ops-engine/
   - [x] `Shoe` (id, name, size, price, stock_quantity)
   - [x] `Order` (id, order_code, customer_name, shoe_id, status, total_price, created_at)
   - [x] `ReturnRequest` (id, return_code, order_id, reason, status, created_at)
-- [ ] Implement repositories (`ShoeRepository`, `OrderRepository`, `ReturnRepository`) in `src/database/repositories/`.
-- [ ] Set up Alembic in `src/database/alembic/` + `src/database/alembic.ini` and generate the initial migration.
+- [x] Implement repositories (`ShoeRepository`, `OrderRepository`, `ReturnRepository`) in `src/database/repositories/`.
+- [x] Set up Alembic in `src/database/alembic/` + `src/database/alembic.ini` and generate the initial migration.
 - [ ] Write an idempotent `src/database/seed.py` with sample shoes and 2–3 pre-existing orders for testing returns immediately.
 - [ ] Point `rasa/endpoints.yml` `SQLTrackerStore` to PostgreSQL via environment variables.
 
