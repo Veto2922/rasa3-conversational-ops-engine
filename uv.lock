@@ -213,6 +213,26 @@ wheels = [
 ]
 
 [[package]]
+name = "asyncpg"
+version = "0.32.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "async-timeout" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/80/4e/59dc964f962f09e3ed472e5d2d3ba670a41a2be25080dc62ab3db507ff5e/asyncpg-0.32.0.tar.gz", hash = "sha256:45e64e56714d888330b884aad1dfb363d0bf43fb343e3d1a8968525f3bade478", size = 1075156 }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/15/e0/21a65bcd9bb6363c32a1d936f5713d9a5dcffa42f1c3f75f0ab09a29b39c/asyncpg-0.32.0-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:e45a8ea8a3f5258a2787e7e08330f6677086313c23126896954a264fced4862c", size = 690093 },
+    { url = "https://files.pythonhosted.org/packages/3a/e0/44051316f9fac15dabe4ab30eda1d28bda971f5566c06a3b54ef0c03a334/asyncpg-0.32.0-cp39-cp39-macosx_11_0_x86_64.whl", hash = "sha256:50b283fb4c2f7ecadfa5cc959f5a44ea98a20d0ba89b4074708fb0a4a080c324", size = 694470 },
+    { url = "https://files.pythonhosted.org/packages/c1/e9/2787b314856dd52e396c5b1d1846257398e5d4148d268d20d881f1faa770/asyncpg-0.32.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:08410cdfa76f4a09f7b396f3e860959f33078f2622e60e4fa4e7a0493f41f452", size = 3062979 },
+    { url = "https://files.pythonhosted.org/packages/86/7a/0e7ada15b48adf978ba292a776057d070a5721eddf526b103cc83e9f3a09/asyncpg-0.32.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a515d2875d5a1ff33e222012a90bedbd0be6ee4f13dc13f14d9ce8417aaa799e", size = 3123812 },
+    { url = "https://files.pythonhosted.org/packages/dc/b5/73912d45ef77f917608288d049e0754e90966272e00588bf59a88f4ca4e4/asyncpg-0.32.0-cp39-cp39-musllinux_1_2_aarch64.whl", hash = "sha256:08a978ac1d21957008502f5c25c10acf327b6ef2d192b276fffdfce4ba037114", size = 2994857 },
+    { url = "https://files.pythonhosted.org/packages/cf/b2/6690d8d4abfeee30985baa99015d3c150996f4dce8b258a8d60e69097b6b/asyncpg-0.32.0-cp39-cp39-musllinux_1_2_x86_64.whl", hash = "sha256:fe3036fb6e7b61159f554af153824786999142b69fea081acf8cb0958603ea26", size = 3114131 },
+    { url = "https://files.pythonhosted.org/packages/1e/46/2d721bb3ce6c5c26dcdd8cecbcd9afed1e73f94835d7dd6109b0403c4d1a/asyncpg-0.32.0-cp39-cp39-win32.whl", hash = "sha256:aa8ca9836448ffac22a8df6a82f48284e45a6fa263c7b06ca74dfeeb9350f98a", size = 542452 },
+    { url = "https://files.pythonhosted.org/packages/63/35/fd95d034f619dfc1ac63a40f2d60dc135084dd9d5919ed1ad004e1a75ddc/asyncpg-0.32.0-cp39-cp39-win_amd64.whl", hash = "sha256:22927bda5ec97903dc479e08874e667fcb46ff8d2a8ddfe16612f45f1da54d38", size = 608365 },
+    { url = "https://files.pythonhosted.org/packages/7b/86/13b7b6e7b79e2f0669c30cecabe396d4d8398bb8c518e8983a7731019959/asyncpg-0.32.0-cp39-cp39-win_arm64.whl", hash = "sha256:d10ccbf924d05905a961d284060e1b63d3abc2d137adfe729f5283d29272012d", size = 574312 },
+]
+
+[[package]]
 name = "attrs"
 version = "22.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1985,6 +2005,7 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "alembic" },
+    { name = "asyncpg" },
     { name = "fastapi" },
     { name = "gradio" },
     { name = "httpx" },
@@ -2005,6 +2026,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = ">=1.16.5" },
+    { name = "asyncpg", specifier = ">=0.32.0" },
     { name = "fastapi", specifier = ">=0.125.0" },
     { name = "gradio", specifier = "<4" },
     { name = "httpx", specifier = ">=0.28.1" },
