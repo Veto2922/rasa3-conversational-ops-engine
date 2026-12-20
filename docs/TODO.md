@@ -89,16 +89,16 @@ rasa3-conversational-ops-engine/
 - [x] Add `.env.example` and local `.env` for all credentials/URLs, and update `.gitignore`.
 - [x] Implement `src/core/config.py` (Pydantic Settings), `src/core/logging.py`, and `src/core/exceptions.py`.
 - [x] manage project logs by using loguru  and save the logs in logs folder
-- [ ] add  the other dependency requirements using uv add.
+- [x] add  the other dependency requirements using uv add.
 
 ---
 
 ## Phase 3: PostgreSQL + SQLAlchemy + Alembic + Seed Data (`src/database/`)
-- [ ] Implement `base.py` and `session.py` in `src/database/`.
-- [ ] Create 3 SQLAlchemy ORM models in `src/database/models/`:
-  - [ ] `Shoe` (id, name, size, price, stock_quantity)
-  - [ ] `Order` (id, order_code, customer_name, shoe_id, status, total_price, created_at)
-  - [ ] `ReturnRequest` (id, return_code, order_id, reason, status, created_at)
+- [x] Implement `base.py` and `session.py` in `src/database/`.
+- [x] Create 3 SQLAlchemy ORM models in `src/database/models/`:
+  - [x] `Shoe` (id, name, size, price, stock_quantity)
+  - [x] `Order` (id, order_code, customer_name, shoe_id, status, total_price, created_at)
+  - [x] `ReturnRequest` (id, return_code, order_id, reason, status, created_at)
 - [ ] Implement repositories (`ShoeRepository`, `OrderRepository`, `ReturnRepository`) in `src/database/repositories/`.
 - [ ] Set up Alembic in `src/database/alembic/` + `src/database/alembic.ini` and generate the initial migration.
 - [ ] Write an idempotent `src/database/seed.py` with sample shoes and 2–3 pre-existing orders for testing returns immediately.

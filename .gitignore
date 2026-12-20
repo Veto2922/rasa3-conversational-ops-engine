@@ -233,6 +233,6 @@ logs/*.zip
 *.sqlite3
 .rasa/
 rasa/.rasa/
-models/
+
 rasa/models/
 rasa/results/
